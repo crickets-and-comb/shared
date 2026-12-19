@@ -16,6 +16,8 @@ on:
       ORG_READ_TOKEN:
         required: true
 
+permissions: {}
+
 defaults:
   run:
     shell: bash -el {0}
@@ -107,6 +109,8 @@ jobs:
   close-pr:
     needs: [close-external-prs, validate-inputs]
     if: needs.close-external-prs.outputs.should_close == 'true'
+    permissions:
+      pull-requests: write # Close the PR and comment on it.
     uses: crickets-and-comb/shared/.github/workflows/close_pr.yml@main
     with:
       PR_NUMBER: ${{ github.event.pull_request.number }}

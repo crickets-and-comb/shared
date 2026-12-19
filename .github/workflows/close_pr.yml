@@ -16,6 +16,8 @@ on:
         type: string
         required: true
 
+permissions: {}
+
 jobs:
   validate-inputs:
     runs-on: ubuntu-latest
@@ -77,6 +79,8 @@ jobs:
   close-pr:
     needs: validate-inputs
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write # Close the PR and comment on it.
     steps:
       - name: Close Pull Request
         run: |

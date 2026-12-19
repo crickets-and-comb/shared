@@ -5,8 +5,12 @@ on:
     paths:
       - '.github/workflows/**'
  
+permissions: {}
+
 jobs:
   close-wf-mods-pr:
+    permissions:
+      pull-requests: write # Close the PR and comment on it.
     uses: crickets-and-comb/shared/.github/workflows/block_workflow_mods.yml@main
     with:
       ALLOWED_USERS: "KalebCoberly"

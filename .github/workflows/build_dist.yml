@@ -23,6 +23,9 @@ on:
       CHECKOUT_SHARED:
         required: true
 
+permissions:
+  contents: read
+
 defaults:
   run:
     shell: bash -el {0}
