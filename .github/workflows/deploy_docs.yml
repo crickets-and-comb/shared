@@ -13,6 +13,9 @@ on:
       CHECKOUT_SHARED:
         required: true
 
+permissions:
+  contents: read
+
 defaults:
   run:
     shell: bash -el {0}
@@ -50,8 +53,7 @@ jobs:
     name: Build and Deploy Documentation
     runs-on: ubuntu-latest
     permissions:
-      id-token: write
-      contents: write
+      contents: read # peaceiris/actions-gh-pages pushes with ACTIONS_DEPLOY_KEY, not GITHUB_TOKEN.
 
     steps:
       - name: Set Default Branch

@@ -3,8 +3,12 @@ name: Dispatch Restrict External PRs
 on:
   pull_request_target:
 
+permissions: {}
+
 jobs:
   close-external-prs:
+    permissions:
+      pull-requests: write # Close the PR and comment on it.
     uses: crickets-and-comb/shared/.github/workflows/block_outside_PRs.yml@main
     with:
       ALLOWED_ORG: "crickets-and-comb"

@@ -8,6 +8,9 @@ on:
       SAFETY_API_KEY:
         required: true
 
+permissions:
+  contents: read
+
 defaults:
   run:
     shell: bash -el {0}
