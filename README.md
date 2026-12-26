@@ -46,6 +46,14 @@ Note: Using a PAT tied to a single user like this is less than ideal. Figuring o
 
 And, if you want to use the workflow that auto-deletes PRs from outside your org, `block_outside_PRs.yml`, you need a secret named `ORG_READ_TOKEN` that has org read permissions.
 
+#### Allowing `pull_request_target`
+
+The PR-blocking workflows, `block_outside_PRs.yml` and `block_workflow_mods.yml`, are meant to be called from workflows triggered by `pull_request_target` (see `block_outside_PRs_dispatch.yml` and `block_workflow_mods_dispatch.yml`). Since December 2, 2026, GitHub blocks that event by default in public repositories. Until you allow it, the dispatch workflows end in `startup_failure` without running any jobs, and **PRs that should be closed stay open**.
+
+To allow it, an admin needs to add an Actions event policy that permits `pull_request_target` (repo or org settings, under Actions > Policies). Target the policy to just the dispatch workflow files, rather than allowing the event for every workflow. See https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution.
+
+Only allow this event for workflows that don't check out or run code from the PR, since they run with access to secrets. The PR-blocking workflows here don't. See https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target.
+
 #### Safety
 
 Similarly, the workflow that runs QC, `CI.yml`, needs a key in the environment/secrets. To run the `safety` tool in the `security` make target, you need to register (for free) with Safety and get an API key: https://safetycli.com. You can use the key in two ways: by passing it to the `safety` command with the `--key` flag, or by adding it to your env as `SAFETY_API_KEY`. We do both, depending on which shared resource you're using and in what context. To use your key to run the workflow on GitHub, add it to your repo's secrets as `SAFETY_API_KEY`. To run the workflow locally, you need `SAFETY_API_KEY` in your env, in your `.env` file. This will work for running the `security` make target or `safety` locally, too, but you can also pass it to `make security` (after the command to use the var in the Makefile: `make security SAFETY_API_KEY=supersecretkey`).
